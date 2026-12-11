@@ -34,7 +34,7 @@ func (e Environment) IsProd() bool { return e == EnvProd }
 type Config struct {
 	ServiceName string      `env:"SERVICE_NAME,required"`
 	Environment Environment `env:"APP_ENV" envDefault:"dev"`
-	HTTPPort    int         `env:"HTTP_PORT" envDefault:"8080"`
+	HTTP        HTTPConfig
 
 	Postgres PostgresConfig
 	Logger   Logger
@@ -82,8 +82,8 @@ func loadDotEnv() error {
 }
 
 func (c Config) Validate() error {
-	if c.HTTPPort < 1 || c.HTTPPort > 65535 {
-		return fmt.Errorf("http_port must be in 1..65535, got %d", c.HTTPPort)
+	if err := c.HTTP.Validate(); err != nil {
+		return fmt.Errorf("http: %w", err)
 	}
 	if err := c.Postgres.Validate(); err != nil {
 		return fmt.Errorf("postgres: %w", err)
