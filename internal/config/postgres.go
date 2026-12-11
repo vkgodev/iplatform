@@ -40,7 +40,6 @@ func (c PostgresConfig) DSN() string {
 	q := u.Query()
 	q.Set("sslmode", c.SSLMode)
 	q.Set("application_name", c.ApplicationName)
-	q.Set("connect_timeout", c.ConnectTimeout.String())
 	u.RawQuery = q.Encode()
 
 	return u.String()
